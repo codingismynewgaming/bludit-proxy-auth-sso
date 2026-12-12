@@ -141,16 +141,18 @@ class pluginProxyAuthSso extends Plugin
 	private function resolveUsername()
 	{
 		// 1. Shared secret (if configured)
-		$secretKey = $this->serverKey($this->getValue('sharedSecretHeader', false));
+		$secretHeaderRaw = trim((string)$this->getValue('sharedSecretHeader', false));
 		$secretValue = (string)$this->getValue('sharedSecretValue', false);
-		if ($secretKey !== null && $secretValue !== '') {
+		if ($secretHeaderRaw !== '' || $secretValue !== '') {
+			$secretKey = $this->serverKey($secretHeaderRaw);
+			if ($secretKey === null || $secretValue === '') {
+				// Misconfiguration (invalid header name, missing header name, or missing value): fail closed.
+				return null;
+			}
 			$given = isset($_SERVER[$secretKey]) ? (string)$_SERVER[$secretKey] : '';
 			if ($given === '' || !hash_equals($secretValue, $given)) {
 				return null;
 			}
-		} elseif ($secretKey !== null && $secretValue === '' && trim((string)$this->getValue('sharedSecretHeader', false)) !== '') {
-			// A secret header is named but no value is set: misconfiguration, fail closed.
-			return null;
 		}
 
 		// 2. Identity header
