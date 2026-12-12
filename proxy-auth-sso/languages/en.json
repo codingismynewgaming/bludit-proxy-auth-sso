@@ -1,0 +1,22 @@
+{
+    "plugin-data": {
+        "name": "Proxy Auth SSO",
+        "description": "Logs you into the admin area when your reverse proxy (Tinyauth, Authelia, Authentik, oauth2-proxy) has already authenticated you and sends your identity in a request header."
+    },
+    "security-note": "Only enable this behind a reverse proxy that strips the identity header and the secret header from incoming client requests. Set a shared secret.",
+    "enabled": "Single sign-on",
+    "enabled-yes": "Enabled",
+    "enabled-no": "Disabled",
+    "header-name": "Identity header",
+    "header-name-tip": "Request header with the authenticated email, for example Remote-Email.",
+    "allowed-emails": "Allowed emails",
+    "allowed-emails-tip": "Comma separated list, case-insensitive. Required when a Bludit username is set below.",
+    "target-username": "Bludit username",
+    "target-username-tip": "Log in as this Bludit user. Leave empty to match the email of a Bludit user instead.",
+    "secret-header": "Shared secret header",
+    "secret-header-tip": "Header name your proxy adds, for example X-Proxy-Auth-Secret. Leave empty to disable the check (not recommended).",
+    "secret-value": "Shared secret value",
+    "secret-value-tip": "Random value, at least 32 characters. Must match the value your proxy sends.",
+    "logout-url": "Logout redirect URL",
+    "logout-url-tip": "Optional. Where /admin/logout sends you after ending the Bludit session, for example the logout page of your proxy."
+}
