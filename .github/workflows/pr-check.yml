@@ -1,0 +1,17 @@
+name: PR Check
+
+# Ruft den zentralen PR Check auf (gitleaks, ruff, bandit, php -l).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-check:
+    uses: codingismynewgaming/.github/.github/workflows/reusable-pr-check.yml@14b8ca445ba105790df9337f10be56c3798b4ccd # v1
