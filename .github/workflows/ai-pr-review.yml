@@ -1,0 +1,22 @@
+name: KI PR Review
+
+# Ruft den zentralen KI Review auf (PR-Agent, GWDG SAIA DeepSeek). Reiner Kommentar, kein Merge.
+# Bewusst pull_request, nicht pull_request_target: Fork PRs bekommen keine Secrets.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: ai-pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ai-review:
+    uses: codingismynewgaming/.github/.github/workflows/reusable-ai-pr-review.yml@14b8ca445ba105790df9337f10be56c3798b4ccd # v1
+    secrets:
+      SAIA_API_KEY: ${{ secrets.SAIA_API_KEY }}
